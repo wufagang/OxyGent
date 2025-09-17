@@ -99,7 +99,9 @@ class HttpLLM(RemoteLLM):
                 if k == "messages":
                     continue
                 payload[k] = v
-
+        # 确保移除llm_params
+        if "llm_params" in payload:
+            del payload["llm_params"]
         if payload.get("stream", False) and (use_openai or not is_gemini):
             result_parts: list[str] = []
             async with httpx.AsyncClient(timeout=None) as client:
